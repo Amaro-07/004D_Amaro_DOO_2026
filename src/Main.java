@@ -14,7 +14,8 @@ public class Main {
       System.out.println("Elija su opción");
       System.out.println("1.- Crear personaje");
       System.out.println("2.- Ver personaje");
-      System.out.println("3.- Cerrar");
+      System.out.println("3.- Testear trabajos");
+      System.out.println("4.- Cerrar");
       opcion_menu = scanner.nextLine();
 
       switch (opcion_menu) {
@@ -25,7 +26,10 @@ public class Main {
           verDatosDelPersonaje(scanner, personaje_jugador);
           break;
         case "3":
-          System.out.println("Cosas de opcion 3");
+          testeandoCositas();
+          break;
+        case "4":
+          System.out.println("Gracias por usar el programa");
           mantener_menu = false;
           break;
         default:
@@ -71,4 +75,15 @@ static void verDatosDelPersonaje(Scanner scanner, Personaje personaje_jugador) {
     System.out.println("Vida personaje: " + personaje_jugador.getVida());
     System.out.println("¿Se encuentra vivo?: " + personaje_jugador.esta_vivo);
   }
+
+static void testeandoCositas(){
+  Personaje hacker = new Hacker();
+  hacker.trabajar();
+
+  Personaje gamedev = new GameDev();
+  gamedev.trabajar();
+
+  Personaje programador = new Programador();
+  programador.trabajar();
+}
 }
